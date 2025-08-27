@@ -1,0 +1,23 @@
+# Example docker-compose.yml for Valheim server
+
+services:
+  valheim:
+    image: andrel0104/valheim-server:latest
+    container_name: valheim
+    restart: unless-stopped
+    ports:
+      - "2456-2458:2456-2458/udp"
+    volumes:
+      - valheim_data:/home/valheim/.config/unity3d/IronGate/Valheim
+    environment:
+      SERVER_NAME: "Friends World"
+      WORLD_NAME: "Adventure1"
+      SERVER_PASS: "hunter42"
+      SERVER_PORT: 2456
+      SERVER_PUBLIC: 1
+      UPDATE_ON_START: 1
+      AUTO_BACKUP: 1
+      BACKUP_INTERVAL: 3600
+
+volumes:
+  valheim_data:
